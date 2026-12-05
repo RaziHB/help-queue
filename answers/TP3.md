@@ -10,3 +10,7 @@ Le scope waiting ajoute à la requête la condition where status = 'waiting' (la
 
 Exercice3:
 3.Il y a 8 personnes devant moi (la page affiche "8 people ahead of you."). En comptant la section Waiting de la file, mon ticket est en 9e position sur 9 tickets en attente, donc 8 tickets passent avant le mien : le nombre est correct. Il vient de Ticket::waiting()->where('id', '<', $ticket->id)->count() : on compte les tickets en attente dont l'id est plus petit que le mien.
+
+
+Exercice4:
+4.Les badges ne contiennent plus un nom de sujet mais du JSON, par exemple {"id":2,"name":"Laravel","created_at":"...","updated_at":"..."}. La colonne topic n'existe plus : $ticket->topic ne renvoie plus un texte mais la relation topic() définie dans le modèle, c'est-à-dire un objet Topic. Quand on affiche cet objet avec {{ }}, Laravel le convertit en chaîne et un modèle Eloquent se convertit en JSON. Pour afficher seulement le nom, il faut écrire $ticket->topic->name (exercice 5).
