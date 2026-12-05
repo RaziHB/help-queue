@@ -14,3 +14,7 @@ Exercice3:
 
 Exercice4:
 4.Les badges ne contiennent plus un nom de sujet mais du JSON, par exemple {"id":2,"name":"Laravel","created_at":"...","updated_at":"..."}. La colonne topic n'existe plus : $ticket->topic ne renvoie plus un texte mais la relation topic() définie dans le modèle, c'est-à-dire un objet Topic. Quand on affiche cet objet avec {{ }}, Laravel le convertit en chaîne et un modèle Eloquent se convertit en JSON. Pour afficher seulement le nom, il faut écrire $ticket->topic->name (exercice 5).
+
+
+Exercice5:
+5.On obtient le message "The selected topic id is invalid." C'est la règle 'exists:topics,id' de la méthode store() qui l'a produit : elle vérifie que la valeur envoyée (99) existe bien dans la colonne id de la table topics, et comme aucun sujet n'a l'id 99, la validation échoue et aucun ticket n'est créé.
