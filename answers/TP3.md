@@ -26,3 +26,7 @@ Exercice6:
 
 Exercice7:
 7.La liste contient 8 éléments (les 8 tickets en attente, triés par id). L'objet topic de chaque élément contient les champs id, name, created_at et updated_at. Un programme autre qu'un navigateur pourrait utiliser ces données, par exemple une application mobile, un script Python qui lit l'URL avec la bibliothèque requests, un outil comme curl ou Postman, ou un écran d'affichage dans la salle qui montre la file d'attente en direct.
+
+
+Exercice8:
+8.En suivant le README sur la machine d'un voisin, le projet doit fonctionner du premier coup : composer install et npm install téléchargent les dépendances, la copie de .env.example crée le fichier .env, key:generate crée la clé d'application, migrate --seed crée les tables (après avoir répondu yes pour créer le fichier SQLite, absent de Git) et remplit la base avec 5 sujets et 8 tickets, puis composer run dev lance le site sur http://localhost:8000 avec la file d'attente visible. Les seuls blocages possibles viennent d'un environnement incomplet : PHP, Composer ou Node.js non installés, ou la réponse no à la création du fichier SQLite.
