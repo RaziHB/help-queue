@@ -25,3 +25,27 @@ Essai 3 (option modifiée en Cooking) : "The selected topic is invalid."
 
 Exercice6:
 7.Le formulaire de suppression contient deux champs cachés. Le premier est _token : c'est le jeton CSRF généré par @csrf, le serveur vérifie qu'il correspond à la session et refuse la requête sinon (sinon erreur 419). Le deuxième est _method avec la valeur DELETE (généré par @method('DELETE')) : un formulaire HTML ne sait envoyer que GET ou POST, donc le formulaire est envoyé en POST et Laravel lit _method pour traiter la requête comme une requête DELETE et la faire correspondre à la route Route::delete.
+
+
+Exercice7:
+php artisan route:list --path=tickets (avant, avec les cinq routes écrites à la main) :
+
+  GET|HEAD   tickets ........... tickets.index › TicketController@index
+  POST       tickets ........... tickets.store › TicketController@store
+  GET|HEAD   tickets/create .... tickets.create › TicketController@create
+  GET|HEAD   tickets/{ticket} .. tickets.show › TicketController@show
+  DELETE     tickets/{ticket} .. tickets.destroy › TicketController@destroy
+
+  Showing [5] routes
+
+php artisan route:list --path=tickets (après, avec Route::resource) :
+
+  GET|HEAD   tickets ........... tickets.index › TicketController@index
+  POST       tickets ........... tickets.store › TicketController@store
+  GET|HEAD   tickets/create .... tickets.create › TicketController@create
+  GET|HEAD   tickets/{ticket} .. tickets.show › TicketController@show
+  DELETE     tickets/{ticket} .. tickets.destroy › TicketController@destroy
+
+  Showing [5] routes
+
+8.Rien n'a changé dans le résultat : ce sont les mêmes 5 routes, avec les mêmes URL, les mêmes noms et les mêmes méthodes du contrôleur. Ce qui a changé, c'est le code : cinq lignes dans routes/web.php sont remplacées par un seul Route::resource, avec only() pour garder seulement les routes dont on a besoin. Route::resource fonctionne sans modifier le contrôleur parce qu'il suit des conventions : il génère les noms de routes tickets.index, tickets.create, tickets.store, tickets.show, tickets.destroy et les associe aux méthodes index, create, store, show et destroy, qui sont exactement les noms que j'avais déjà donnés aux méthodes de TicketController. L'ordre est aussi géré : create est placé avant {ticket}, donc plus de problème de 404.
