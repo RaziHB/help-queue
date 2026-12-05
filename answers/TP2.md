@@ -9,3 +9,7 @@ Exercice2:
 
 Exercice3:
 3.On obtient 404 | Not Found. Laravel examine les routes de haut en bas et prend la première qui correspond. Comme la route /tickets/{ticket} est placée avant /tickets/create, elle accepte "create" comme valeur de {ticket}. Laravel cherche alors un ticket dont l'id est "create", n'en trouve pas et renvoie 404. La route /tickets/create n'est donc jamais atteinte. En la mettant au-dessus de /tickets/{ticket}, elle est examinée en premier et ça fonctionne.
+
+
+Exercice4:
+4.Sans @csrf on obtient l'erreur 419 | Page Expired. Le jeton CSRF protège contre les attaques de type CSRF (Cross-Site Request Forgery) : un site malveillant pourrait faire envoyer à notre application, par le navigateur d'un utilisateur connecté, une requête POST qu'il n'a pas voulue. Laravel génère un jeton secret par session, @csrf le met dans le formulaire et le serveur refuse toute requête POST qui ne le contient pas, car un site externe ne peut pas le connaître.
