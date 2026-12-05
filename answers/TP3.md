@@ -18,3 +18,7 @@ Exercice4:
 
 Exercice5:
 5.On obtient le message "The selected topic id is invalid." C'est la règle 'exists:topics,id' de la méthode store() qui l'a produit : elle vérifie que la valeur envoyée (99) existe bien dans la colonne id de la table topics, et comme aucun sujet n'a l'id 99, la validation échoue et aucun ticket n'est créé.
+
+
+Exercice6:
+6.En cliquant sur le badge Laravel, la page /topics/2 affiche "4 tickets" : Vergie, Cordelia, Denis et Audrey, ce qui correspond aux quatre badges Laravel de la file. Ce nombre vient de $topic->tickets(), la relation hasMany du modèle Topic, qui renvoie tous les tickets dont le topic_id vaut l'id du sujet. Il dépend des données tirées au hasard par le seeder.
