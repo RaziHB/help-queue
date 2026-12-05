@@ -6,3 +6,7 @@ Exercice1:
 Exercice2:
 2.Ticket::waiting()->toSql() donne : select * from "tickets" where "status" = ? order by "id" asc
 Le scope waiting ajoute à la requête la condition where status = 'waiting' (la valeur est remplacée par le ? et envoyée séparément à la base) puis un tri par id croissant, donc les tickets en attente sont renvoyés dans l'ordre d'arrivée.
+
+
+Exercice3:
+3.Il y a 8 personnes devant moi (la page affiche "8 people ahead of you."). En comptant la section Waiting de la file, mon ticket est en 9e position sur 9 tickets en attente, donc 8 tickets passent avant le mien : le nombre est correct. Il vient de Ticket::waiting()->where('id', '<', $ticket->id)->count() : on compte les tickets en attente dont l'id est plus petit que le mien.
