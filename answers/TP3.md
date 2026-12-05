@@ -22,3 +22,7 @@ Exercice5:
 
 Exercice6:
 6.En cliquant sur le badge Laravel, la page /topics/2 affiche "4 tickets" : Vergie, Cordelia, Denis et Audrey, ce qui correspond aux quatre badges Laravel de la file. Ce nombre vient de $topic->tickets(), la relation hasMany du modèle Topic, qui renvoie tous les tickets dont le topic_id vaut l'id du sujet. Il dépend des données tirées au hasard par le seeder.
+
+
+Exercice7:
+7.La liste contient 8 éléments (les 8 tickets en attente, triés par id). L'objet topic de chaque élément contient les champs id, name, created_at et updated_at. Un programme autre qu'un navigateur pourrait utiliser ces données, par exemple une application mobile, un script Python qui lit l'URL avec la bibliothèque requests, un outil comme curl ou Postman, ou un écran d'affichage dans la salle qui montre la file d'attente en direct.
