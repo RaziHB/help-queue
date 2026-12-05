@@ -1,0 +1,6 @@
+- [x] php artisan migrate:fresh --seed donne 8 tickets
+- [x] rejoindre la file ajoute un ticket à la fin, avec le message vert
+- [x] un formulaire vide affiche deux messages d'erreur
+- [x] un formulaire refusé garde le nom tapé
+- [x] Details ouvre le bon ticket ; /tickets/999 répond 404
+- [x] la suppression demande une confirmation et affiche Ticket removed.
