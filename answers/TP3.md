@@ -30,3 +30,12 @@ Exercice7:
 
 Exercice8:
 8.En suivant le README sur la machine d'un voisin, le projet doit fonctionner du premier coup : composer install et npm install téléchargent les dépendances, la copie de .env.example crée le fichier .env, key:generate crée la clé d'application, migrate --seed crée les tables (après avoir répondu yes pour créer le fichier SQLite, absent de Git) et remplit la base avec 5 sujets et 8 tickets, puis composer run dev lance le site sur http://localhost:8000 avec la file d'attente visible. Les seuls blocages possibles viennent d'un environnement incomplet : PHP, Composer ou Node.js non installés, ou la réponse no à la création du fichier SQLite.
+
+
+Questions de fin de TP:
+
+1.Ticket::waiting() est un scope local : il ajoute à la requête la condition where('status', 'waiting') et le tri par id croissant, donc il renvoie les tickets en attente dans l'ordre d'arrivée. C'est mieux que répéter le where partout, parce que la règle est écrite à un seul endroit (si elle change, on ne modifie que le modèle), le code des contrôleurs est plus lisible, on évite les fautes de frappe dans le nom du statut, et on peut enchaîner le scope avec d'autres méthodes comme with('topic') ou where('id', '<', ...).
+
+2.C'est la table tickets qui contient la colonne topic_id. La relation est de type un-à-plusieurs : un sujet a plusieurs tickets, et un ticket appartient à un seul sujet. La clé étrangère se place toujours du côté "plusieurs", car chaque ticket n'a qu'une seule valeur de sujet à stocker, alors qu'un sujet devrait stocker une liste de tickets, ce qu'une colonne ne peut pas faire.
+
+3.Le format JSON est lisible par n'importe quel programme, pas seulement par un navigateur. Par exemple une application mobile, un script Python ou Node.js, un outil comme curl ou Postman, un écran d'affichage dans la salle qui montre la file en direct, ou un autre service qui veut afficher ou analyser la file (un bot Discord ou Slack par exemple).
