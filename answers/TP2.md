@@ -5,3 +5,7 @@ Exercice1:
 
 Exercice2:
 2.On obtient la page 404 | Not Found. C'est la liaison automatique des modèles (route model binding) de Laravel qui a cherché le ticket : comme show(Ticket $ticket) a un paramètre typé Ticket et que la route contient {ticket}, Laravel cherche dans la table tickets l'enregistrement dont l'id vaut 999. Il n'existe pas, donc il renvoie une erreur 404 automatiquement, sans que j'écrive de code pour ça.
+
+
+Exercice3:
+3.On obtient 404 | Not Found. Laravel examine les routes de haut en bas et prend la première qui correspond. Comme la route /tickets/{ticket} est placée avant /tickets/create, elle accepte "create" comme valeur de {ticket}. Laravel cherche alors un ticket dont l'id est "create", n'en trouve pas et renvoie 404. La route /tickets/create n'est donc jamais atteinte. En la mettant au-dessus de /tickets/{ticket}, elle est examinée en premier et ça fonctionne.
