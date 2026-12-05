@@ -13,3 +13,11 @@ Exercice3:
 
 Exercice4:
 4.Sans @csrf on obtient l'erreur 419 | Page Expired. Le jeton CSRF protège contre les attaques de type CSRF (Cross-Site Request Forgery) : un site malveillant pourrait faire envoyer à notre application, par le navigateur d'un utilisateur connecté, une requête POST qu'il n'a pas voulue. Laravel génère un jeton secret par session, @csrf le met dans le formulaire et le serveur refuse toute requête POST qui ne le contient pas, car un site externe ne peut pas le connaître.
+
+
+Exercice5:
+Essai 1 (formulaire vide) : deux messages, "The name field is required." et "The topic field is required." (la description est nullable, donc pas d'erreur pour elle).
+Essai 2 (nom rempli, sujet vide) : un seul message, "The topic field is required."
+Essai 3 (option modifiée en Cooking) : "The selected topic is invalid."
+5.Le nom tapé est conservé et réaffiché dans le champ. C'est la partie value="{{ old('name') }}" de la vue create.blade.php qui en est responsable : en cas d'échec de validation, Laravel renvoie l'utilisateur vers le formulaire en gardant les valeurs envoyées en session, et old('name') les relit.
+6.Le formulaire ne propose que les cinq sujets, mais ça ne contrôle que l'interface : avec les outils de développement du navigateur (ou avec un outil comme curl) on peut modifier le HTML ou envoyer n'importe quelle requête POST avec des valeurs inventées. Le serveur ne peut donc jamais faire confiance à ce qu'il reçoit : la règle Rule::in(Ticket::TOPICS) vérifie la valeur côté serveur et refuse Cooking.
