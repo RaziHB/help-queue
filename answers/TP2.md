@@ -21,3 +21,7 @@ Essai 2 (nom rempli, sujet vide) : un seul message, "The topic field is required
 Essai 3 (option modifiée en Cooking) : "The selected topic is invalid."
 5.Le nom tapé est conservé et réaffiché dans le champ. C'est la partie value="{{ old('name') }}" de la vue create.blade.php qui en est responsable : en cas d'échec de validation, Laravel renvoie l'utilisateur vers le formulaire en gardant les valeurs envoyées en session, et old('name') les relit.
 6.Le formulaire ne propose que les cinq sujets, mais ça ne contrôle que l'interface : avec les outils de développement du navigateur (ou avec un outil comme curl) on peut modifier le HTML ou envoyer n'importe quelle requête POST avec des valeurs inventées. Le serveur ne peut donc jamais faire confiance à ce qu'il reçoit : la règle Rule::in(Ticket::TOPICS) vérifie la valeur côté serveur et refuse Cooking.
+
+
+Exercice6:
+7.Le formulaire de suppression contient deux champs cachés. Le premier est _token : c'est le jeton CSRF généré par @csrf, le serveur vérifie qu'il correspond à la session et refuse la requête sinon (sinon erreur 419). Le deuxième est _method avec la valeur DELETE (généré par @method('DELETE')) : un formulaire HTML ne sait envoyer que GET ou POST, donc le formulaire est envoyé en POST et Laravel lit _method pour traiter la requête comme une requête DELETE et la faire correspondre à la route Route::delete.
