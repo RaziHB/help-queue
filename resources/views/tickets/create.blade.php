@@ -19,7 +19,7 @@
             <select id="topic_id" name="topic_id">
                 <option value="">— choose —</option>
                 @foreach ($topics as $topic)
-                    <option value="{{ $topic->id }}" @selected(old('topic_id') == $topic->id)>{{ $topic->name }}</option>
+                    <option value="{{ $topic->id }}" @selected(old('topic_id') == $topic->id)>{{ $topic->name }} ({{ $topic->tickets_count }})</option>
                 @endforeach
             </select>
             @error('topic_id') <br><small class="error">{{ $message }}</small> @enderror

@@ -39,3 +39,8 @@ Questions de fin de TP:
 2.C'est la table tickets qui contient la colonne topic_id. La relation est de type un-à-plusieurs : un sujet a plusieurs tickets, et un ticket appartient à un seul sujet. La clé étrangère se place toujours du côté "plusieurs", car chaque ticket n'a qu'une seule valeur de sujet à stocker, alors qu'un sujet devrait stocker une liste de tickets, ce qu'une colonne ne peut pas faire.
 
 3.Le format JSON est lisible par n'importe quel programme, pas seulement par un navigateur. Par exemple une application mobile, un script Python ou Node.js, un outil comme curl ou Postman, un écran d'affichage dans la salle qui montre la file en direct, ou un autre service qui veut afficher ou analyser la file (un bot Discord ou Slack par exemple).
+
+
+Bonus:
+- Message d'erreur : dans store(), validate() reçoit maintenant un troisième argument ['topic_id' => 'topic'] (le deuxième, les messages personnalisés, est un tableau vide). Le message devient "The selected topic is invalid." au lieu de "The selected topic id is invalid."
+- Nombre de tickets par sujet : create() charge les sujets avec Topic::withCount('tickets'), ce qui ajoute à chaque sujet un attribut tickets_count. Le formulaire affiche donc "Blade (2)", "Database (0)", "Git (1)", "Laravel (4)", "Setup (1)". withCount fait le comptage en une seule requête SQL, au lieu d'une requête par sujet.
